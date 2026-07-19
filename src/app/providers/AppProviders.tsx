@@ -1,10 +1,16 @@
-import { ChakraProvider, defaultSystem } from '@chakra-ui/react';
 import { type ReactNode } from 'react';
 
+import { type BrandId, WhiteLabelProvider } from '../../white-label';
+
 interface AppProvidersProps {
+  brandId?: BrandId;
   children: ReactNode;
 }
 
-export function AppProviders({ children }: AppProvidersProps) {
-  return <ChakraProvider value={defaultSystem}>{children}</ChakraProvider>;
+export function AppProviders({ brandId, children }: AppProvidersProps) {
+  if (brandId) {
+    return <WhiteLabelProvider brandId={brandId}>{children}</WhiteLabelProvider>;
+  }
+
+  return <WhiteLabelProvider>{children}</WhiteLabelProvider>;
 }
