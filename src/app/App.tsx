@@ -1,13 +1,14 @@
 import { Container, Heading, Stack, Text } from '@chakra-ui/react';
 
-import { BrandMark, PrimaryButton, SurfacePanel } from '../shared/components';
+import { CartView } from '../features/cart/components';
+import { BrandMark } from '../shared/components';
 import { useWhiteLabel } from '../white-label';
 
 export function App() {
   const { brand } = useWhiteLabel();
 
   return (
-    <Container maxW="container.md" px="brandPage" py="12">
+    <Container maxW="container.xl" px="brandPage" py="8">
       <Stack gap="brandSection">
         <BrandMark />
         <Stack gap="2">
@@ -16,12 +17,7 @@ export function App() {
           </Heading>
           <Text color="brand.mutedForeground">{brand.text.checkoutIntro}</Text>
         </Stack>
-        <SurfacePanel>
-          <Text color="brand.text">
-            Fundacao React, TypeScript e Chakra UI pronta para carrinho e checkout white-label.
-          </Text>
-        </SurfacePanel>
-        <PrimaryButton alignSelf="flex-start">{brand.text.checkoutCta}</PrimaryButton>
+        <CartView />
       </Stack>
     </Container>
   );

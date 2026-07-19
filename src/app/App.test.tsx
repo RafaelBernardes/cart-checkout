@@ -4,7 +4,11 @@ import { App } from './App';
 import { AppProviders } from './providers/AppProviders';
 
 describe('App', () => {
-  it('renders the default brand shell', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it('renders the default brand shell', async () => {
     render(
       <AppProviders>
         <App />
@@ -12,10 +16,10 @@ describe('App', () => {
     );
 
     expect(screen.getByRole('heading', { name: /aurora store/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /iniciar checkout/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /carrinho/i })).toBeInTheDocument();
   });
 
-  it('can render another white-label brand centrally', () => {
+  it('can render another white-label brand centrally', async () => {
     render(
       <AppProviders brandId="brisa">
         <App />
@@ -23,6 +27,6 @@ describe('App', () => {
     );
 
     expect(screen.getByRole('heading', { name: /brisa market/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /finalizar compra/i })).toBeInTheDocument();
+    expect(await screen.findByText(/checkout rapido/i)).toBeInTheDocument();
   });
 });
