@@ -1,6 +1,7 @@
 import { type ReactNode } from 'react';
 
-import { CartProvider } from '../../features/cart';
+import { getRuntimeConfig } from '../../config';
+import { CartProvider } from '../../pages/cart';
 import { type BrandId, WhiteLabelProvider } from '../../white-label';
 
 interface AppProvidersProps {
@@ -9,16 +10,11 @@ interface AppProvidersProps {
 }
 
 export function AppProviders({ brandId, children }: AppProvidersProps) {
-  if (brandId) {
-    return (
-      <WhiteLabelProvider brandId={brandId}>
-        <CartProvider>{children}</CartProvider>
-      </WhiteLabelProvider>
-    );
-  }
+  const runtimeConfig = getRuntimeConfig();
+  const resolvedBrandId = brandId ?? runtimeConfig.brandId;
 
   return (
-    <WhiteLabelProvider>
+    <WhiteLabelProvider brandId={resolvedBrandId}>
       <CartProvider>{children}</CartProvider>
     </WhiteLabelProvider>
   );

@@ -1,9 +1,9 @@
 import { Container, Heading, Stack, Text } from '@chakra-ui/react';
 import { Navigate, Route, Routes } from 'react-router';
 
-import { CartView } from '../features/cart/components';
-import { CheckoutView } from '../features/checkout';
-import { BrandMark } from '../shared/components';
+import { CartView } from '../components/cart';
+import { CheckoutView } from '../components/checkout';
+import { BrandMark } from '../components/ui';
 import { useWhiteLabel } from '../white-label';
 
 export function AppShell() {
