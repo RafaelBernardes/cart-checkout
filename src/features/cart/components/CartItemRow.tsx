@@ -28,7 +28,7 @@ export function CartItemRow({ item, onRemove, onUpdateQuantity }: CartItemRowPro
         borderRadius="brandPanel"
         fit="cover"
         src={item.product.image.url}
-        w={{ base: '100%', sm: '112px' }}
+        w={{ base: 'min(100%, 160px)', sm: '112px' }}
       />
       <Stack flex="1" gap="3">
         <Flex align="flex-start" gap="3" justify="space-between">
@@ -66,6 +66,7 @@ export function CartItemRow({ item, onRemove, onUpdateQuantity }: CartItemRowPro
             <Button
               aria-label={`Diminuir quantidade de ${item.product.name}`}
               borderRadius="brandInteractive"
+              h="11"
               minW="10"
               onClick={() => {
                 onUpdateQuantity(item.id, item.quantity - 1);
@@ -90,6 +91,7 @@ export function CartItemRow({ item, onRemove, onUpdateQuantity }: CartItemRowPro
             <Button
               aria-label={`Aumentar quantidade de ${item.product.name}`}
               borderRadius="brandInteractive"
+              h="11"
               minW="10"
               onClick={() => {
                 onUpdateQuantity(item.id, item.quantity + 1);
@@ -105,6 +107,7 @@ export function CartItemRow({ item, onRemove, onUpdateQuantity }: CartItemRowPro
               {formatMoney(item.lineTotal)}
             </Text>
             <Button
+              aria-label={`Remover ${item.product.name} do carrinho`}
               colorPalette="red"
               onClick={() => {
                 onRemove(item.id);

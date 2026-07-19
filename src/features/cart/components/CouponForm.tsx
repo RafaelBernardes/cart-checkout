@@ -27,7 +27,9 @@ export function CouponForm({
         <Field.Label>Cupom de desconto</Field.Label>
         <Flex direction={{ base: 'column', sm: 'row' }} gap="2">
           <Input
+            autoComplete="off"
             borderRadius="brandField"
+            name="couponCode"
             onChange={(event) => {
               onChange(event.target.value);
             }}

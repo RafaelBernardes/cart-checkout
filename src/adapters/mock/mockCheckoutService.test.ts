@@ -22,6 +22,7 @@ describe('MockCheckoutService', () => {
           email: 'invalid',
           phone: '+55 11 99999-9999',
           cpf: '123',
+          birthDate: '1990-01-15',
         },
       }),
     );

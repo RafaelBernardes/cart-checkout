@@ -35,6 +35,13 @@ export class MockCheckoutService implements CheckoutService {
       issues.push({ field: 'contact.cpf', message: 'Informe um CPF valido.' });
     }
 
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(draft.contact.birthDate)) {
+      issues.push({
+        field: 'contact.birthDate',
+        message: 'Informe uma data de nascimento valida.',
+      });
+    }
+
     return issues;
   }
 }

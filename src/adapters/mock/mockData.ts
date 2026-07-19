@@ -167,6 +167,7 @@ export function createMockCheckoutDraft(overrides: Partial<CheckoutDraft> = {}):
       email: 'rafael@example.com',
       phone: '+55 11 99999-9999',
       cpf: '12345678909',
+      birthDate: '1990-01-15',
     },
     shippingAddress: mockShippingAddress,
     billingAddress: {

@@ -1,4 +1,5 @@
 import { Button, Grid, Heading, Stack, Text } from '@chakra-ui/react';
+import { useNavigate } from 'react-router';
 
 import { PrimaryButton, SurfacePanel } from '../../../shared/components';
 import { useCart } from '../cartContext';
@@ -8,6 +9,7 @@ import { CouponForm } from './CouponForm';
 
 export function CartView() {
   const cart = useCart();
+  const navigate = useNavigate();
 
   if (cart.status === 'loading' || cart.status === 'idle') {
     return (
@@ -102,7 +104,13 @@ export function CartView() {
                 {cart.errorMessage}
               </Text>
             ) : null}
-            <PrimaryButton>Continuar para checkout</PrimaryButton>
+            <PrimaryButton
+              onClick={() => {
+                void navigate('/checkout/customer');
+              }}
+            >
+              Continuar para checkout
+            </PrimaryButton>
           </Stack>
         </SurfacePanel>
       </Stack>

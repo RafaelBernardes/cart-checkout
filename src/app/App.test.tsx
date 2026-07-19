@@ -16,6 +16,7 @@ describe('App', () => {
     );
 
     expect(screen.getByRole('heading', { name: /aurora store/i })).toBeInTheDocument();
+    expect(screen.getByRole('main')).toBeInTheDocument();
     expect(await screen.findByRole('heading', { name: /carrinho/i })).toBeInTheDocument();
   });
 

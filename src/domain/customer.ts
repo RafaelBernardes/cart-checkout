@@ -4,6 +4,7 @@ export interface CustomerContact {
   email: string;
   phone: string;
   cpf: string;
+  birthDate: string;
 }
 
 export interface BrazilianAddress {

@@ -1,4 +1,5 @@
 export * from './cart';
+export * from './cartTotals';
 export * from './checkout';
 export * from './customer';
 export * from './errors';

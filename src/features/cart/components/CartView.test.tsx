@@ -1,5 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router';
 
 import { MOCK_CART_ID, MockCartService } from '../../../adapters/mock';
 import { WhiteLabelProvider } from '../../../white-label';
@@ -9,9 +10,11 @@ import { CartView } from './CartView';
 function renderCart(service = new MockCartService({ latencyMs: 0 })) {
   render(
     <WhiteLabelProvider>
-      <CartProvider service={service} storage={localStorage}>
-        <CartView />
-      </CartProvider>
+      <MemoryRouter>
+        <CartProvider service={service} storage={localStorage}>
+          <CartView />
+        </CartProvider>
+      </MemoryRouter>
     </WhiteLabelProvider>,
   );
 }
@@ -28,6 +31,7 @@ describe('CartView', () => {
 
     expect(await screen.findByRole('heading', { name: 'Carrinho' })).toBeInTheDocument();
     expect(screen.getByText('Mochila urbana impermeavel')).toBeInTheDocument();
+    expect(screen.getByLabelText('Cupom de desconto')).toHaveAttribute('name', 'couponCode');
     expect(screen.getByText(/455,60/)).toBeInTheDocument();
   });
 
@@ -75,7 +79,7 @@ describe('CartView', () => {
     renderCart();
 
     await screen.findByText('Mochila urbana impermeavel');
-    const removeButtons = screen.getAllByRole('button', { name: /remover/i });
+    const removeButtons = screen.getAllByRole('button', { name: /remover .* do carrinho/i });
     const firstRemoveButton = removeButtons.at(0);
 
     if (!firstRemoveButton) {
